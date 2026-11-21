@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 통합 투자분석 Lab · ver2.0</title>
+<meta name="description" content="부동산·경공매·채권·주식·자산배분을 한 곳에서 계산하고 검증하는 개인 투자분석 대시보드">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div>
+        <h1>AI 통합 투자분석 Lab <span class="ver">ver2.0</span></h1>
+        <div class="sub">부동산 · 경공매 · 채권 · 주식 · 자산배분 — 검증된 계산과 가정을 분리해서 보여줍니다</div>
+      </div>
+      <div class="spacer"></div>
+      <a class="btn-icon" href="https://edwardlim1004.github.io/realestate_AI_anysis_20260927/" target="_blank" rel="noopener">ver1.0 사이트 ↗</a>
+      <button class="btn-icon" id="themeBtn" title="테마 전환">🌓</button>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="home">🏠 대시보드</button>
+      <button data-tab="apt">🏢 아파트 투자분석</button>
+      <button data-tab="region">🗺️ 지역 상대매력도</button>
+      <button data-tab="trades">📈 실거래 분석</button>
+      <button data-tab="auction">⚖️ 경공매 수익</button>
+      <button data-tab="bond">🏦 채권</button>
+      <button data-tab="stock">📊 주식 가치평가</button>
+      <button data-tab="portfolio">🧭 자산배분 시뮬</button>
+      <button data-tab="stress">🌪️ 스트레스 테스트</button>
+      <button data-tab="journal">📓 투자 저널</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="tab" id="tab-home"></section>
+
+  <!-- APT -->
+  <section class="tab" id="tab-apt">
+    <div class="page-head">
+      <div><h2>🏢 아파트 투자분석</h2><p>갭투자·월세임대·실거주 모드별로 실투자금, 현금흐름, 보유기간 IRR을 비관/기준/낙관 시나리오로 계산합니다. 세율·비용은 개인 상황에 따라 다르므로 직접 입력값을 확인하세요.</p></div>
+      <div class="spacer"></div><button class="btn ghost sm" data-save="apt">💾 시나리오 저장</button>
+    </div>
+    <div class="grid g-side">
+      <div class="card"><h3>입력값</h3><div class="form" id="apt-form"></div></div>
+      <div class="stack">
+        <div class="card"><h3>핵심 지표 <span class="tag ok">결정적 계산</span></h3><div class="kpis" id="apt-kpis"></div><div id="apt-warn"></div></div>
+        <div class="card"><h3>시나리오별 결과 <span class="tag exp">가정 기반</span></h3><div class="tbl-wrap" id="apt-scen"></div></div>
+        <div class="card"><h3>순자산(지분) 추이</h3><div class="chart-box"><canvas id="apt-chart"></canvas></div></div>
+        <div class="card"><h3>민감도: 연 가격상승률 × 대출금리 → IRR <span class="tag exp">가정 기반</span></h3><div class="tbl-wrap" id="apt-sens"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGION -->
+  <section class="tab" id="tab-region">
+    <div class="page-head">
+      <div><h2>🗺️ 지역 상대매력도</h2><p>ver1.0의 가중 합성점수를 확장했습니다. 가중치와 방향(+/−)을 직접 조정하고, 본인 데이터 CSV를 붙여넣어 순위를 계산합니다. 점수는 표본 내 상대 위치일 뿐 매수 추천이 아닙니다.</p></div>
+      <div class="spacer"></div><button class="btn ghost sm" data-save="region">💾 시나리오 저장</button>
+    </div>
+    <div class="grid g-side">
+      <div class="stack">
+        <div class="card"><h3>팩터 가중치</h3><div id="region-weights"></div><div class="note">방향 +는 값이 클수록 가점, −는 값이 작을수록 가점. 각 팩터는 z-점수로 표준화 후 가중합합니다.</div></div>
+        <div class="card"><h3>데이터 (CSV)</h3>
+          <div class="btn-row" style="margin-bottom:8px">
+            <button class="btn ghost sm" id="region-sample">예시 데이터</button>
+            <button class="btn ghost sm" id="region-template">템플릿 받기</button>
+            <label class="btn ghost sm" style="cursor:pointer">파일 열기<input type="file" id="region-file" accept=".csv,.txt" hidden></label>
+          </div>
+          <textarea id="region-csv" rows="9"></textarea>
+          <div class="btn-row mt"><button class="btn sm" id="region-run">계산</button><span id="region-badge"></span></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card"><h3>상대점수 순위</h3><div class="tbl-wrap" id="region-table"></div></div>
+        <div class="grid g2">
+          <div class="card"><h3>점수 분포</h3><div class="chart-box"><canvas id="region-bar"></canvas></div></div>
+          <div class="card"><h3>전세가율 × 추세괴리 (갭 지도)</h3><div class="chart-box"><canvas id="region-scatter"></canvas></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADES -->
+  <section class="tab" id="tab-trades">
+    <div class="page-head">
+      <div><h2>📈 실거래 분석</h2><p>국토교통부 실거래가 공개시스템에서 내려받은 CSV(또는 간단 형식)를 넣으면 단지·면적별 월별 중위가, 거래량, 최고가 대비 현재 위치를 계산합니다. 데이터가 없으면 만들어내지 않습니다.</p></div>
+      <div class="spacer"></div><button class="btn ghost sm" data-save="trades">💾 시나리오 저장</button>
+    </div>
+    <div class="grid g-side">
+      <div class="stack">
+        <div class="card"><h3>데이터 불러오기</h3>
+          <div class="btn-row" style="margin-bottom:8px">
+            <label class="btn sm" style="cursor:pointer">CSV 파일 열기<input type="file" id="trades-file" accept=".csv,.txt" hidden></label>
+            <button class="btn ghost sm" id="trades-sample">합성 샘플</button>
+          </div>
+          <textarea id="trades-csv" rows="6" placeholder="계약일,단지명,전용면적,층,거래금액&#10;2025-03-14,예시단지,84.9,12,125000"></textarea>
+          <div class="btn-row mt"><button class="btn sm" id="trades-run">불러오기</button><span id="trades-badge"></span></div>
+          <div class="note">원본: <a href="https://rt.molit.go.kr" target="_blank" rel="noopener">국토부 실거래가 공개시스템</a> 조건별 자료제공 CSV를 그대로 넣어도 됩니다(안내 문구 줄은 자동으로 건너뜀). 금액 단위는 만원.</div>
+        </div>
+        <div class="card"><h3>필터</h3><div class="form" id="trades-filter"></div></div>
+      </div>
+      <div class="stack">
+        <div class="card"><h3>요약</h3><div class="kpis" id="trades-kpis"></div></div>
+        <div class="card"><h3>거래가 산점도 + 월별 중위가</h3><div class="chart-box tall"><canvas id="trades-chart"></canvas></div></div>
+        <div class="card"><h3>월별 거래량</h3><div class="chart-box short"><canvas id="trades-vol"></canvas></div></div>
+        <div class="card"><h3>최근 거래</h3><div class="tbl-wrap" style="max-height:360px" id="trades-table"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUCTION -->
+  <section class="tab" id="tab-auction">
+    <div class="page-head">
+      <div><h2>⚖️ 경공매 수익 분석</h2><p>입찰가별 수익률 사다리, 목표 수익률을 맞추는 최대 입찰가 역산, 권리분석 체크리스트를 한 화면에서 봅니다. 권리분석은 체크리스트일 뿐이며 최종 판단은 등기·매각물건명세서 원문으로 하세요.</p></div>
+      <div class="spacer"></div><button class="btn ghost sm" data-save="auction">💾 시나리오 저장</button>
+    </div>
+    <div class="grid g-side">
+      <div class="card"><h3>입력값</h3><div class="form" id="auction-form"></div></div>
+      <div class="stack">
+        <div class="card"><h3>수익 요약 <span class="tag ok">결정적 계산</span></h3><div class="kpis" id="auction-kpis"></div></div>
+        <div class="grid g2">
+          <div class="card"><h3>입찰가 사다리 (감정가 대비)</h3><div class="tbl-wrap" id="auction-ladder"></div></div>
+          <div class="card"><h3>권리분석 체크리스트</h3><div id="auction-risk"></div><div class="checklist" id="auction-check"></div></div>
+        </div>
+        <div class="card"><h3>입찰가별 ROI 곡선</h3><div class="chart-box short"><canvas id="auction-chart"></canvas></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOND -->
+  <section class="tab" id="tab-bond">
+    <div class="page-head">
+      <div><h2>🏦 채권 계산기</h2><p>가격↔YTM, 듀레이션·볼록성·DV01, 금리 충격 시 가격 변화, 그리고 개인투자자의 저쿠폰 채권 절세 효과(세후수익률·세전환산수익률)를 계산합니다.</p></div>
+      <div class="spacer"></div><button class="btn ghost sm" data-save="bond">💾 시나리오 저장</button>
+    </div>
+    <div class="grid g-side">
+      <div class="card"><h3>입력값</h3><div class="form" id="bond-form"></div></div>
+      <div class="stack">
+        <div class="card"><h3>결과 <span class="tag ok">결정적 계산</span></h3><div class="kpis" id="bond-kpis"></div><div class="note">결제일이 이표지급일이라고 가정(경과이자 없음). 세후수익률은 이자소득세만 반영, 금융소득종합과세는 미반영.</div></div>
+        <div class="grid g2">
+          <div class="card"><h3>금리 충격 시나리오</h3><div class="tbl-wrap" id="bond-scen"></div></div>
+          <div class="card"><h3>가격-수익률 곡선</h3><div class="chart-box"><canvas id="bond-chart"></canvas></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK -->
+  <section class="tab" id="tab-stock">
+    <div class="page-head">
+      <div><h2>📊 주식 가치평가</h2><p>2단계 DCF와 S-RIM(잔여이익모델)으로 적정 주가 범위를 구하고, 할인율·영구성장률 민감도를 확인합니다. 재무 수치는 <a href="https://dart.fss.or.kr" target="_blank" rel="noopener">DART</a>에서 직접 가져오세요.</p></div>
+      <div class="spacer"></div><button class="btn ghost sm" data-save="stock">💾 시나리오 저장</button>
+    </div>
+    <div class="grid g-side">
+      <div class="card"><h3>입력값</h3><div class="form" id="stock-form"></div></div>
+      <div class="stack">
+        <div class="card"><h3>적정가 요약 <span class="tag exp">가정 기반</span></h3><div class="kpis" id="stock-kpis"></div></div>
+        <div class="grid g2">
+          <div class="card"><h3>DCF 민감도 (주당가치, 원)</h3><div class="tbl-wrap" id="stock-sens"></div></div>
+          <div class="card"><h3>현재가 vs 가치 범위</h3><div class="chart-box"><canvas id="stock-chart"></canvas></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="tab" id="tab-portfolio">
+    <div class="page-head">
+      <div><h2>🧭 자산배분 시뮬레이터</h2><p>올웨더·바벨·60/40 프리셋 또는 직접 비중으로 기대수익·변동성을 계산하고, 상관관계를 반영한 몬테카를로로 기간 말 자산 분포와 목표 달성 확률을 봅니다. 기대수익·변동성·상관계수는 모두 가정값입니다.</p></div>
+      <div class="spacer"></div><button class="btn ghost sm" data-save="portfolio">💾 시나리오 저장</button>
+    </div>
+    <div class="grid g-side">
+      <div class="stack">
+        <div class="card"><h3>비중 & 가정</h3>
+          <div class="btn-row" style="margin-bottom:10px" id="pf-presets"></div>
+          <div class="tbl-wrap"><table class="editable" id="pf-assets"></table></div>
+          <div id="pf-sum" class="note"></div>
+        </div>
+        <div class="card"><h3>시뮬레이션 설정</h3><div class="form" id="portfolio-form"></div><div class="btn-row mt"><button class="btn" id="pf-run">▶ 시뮬레이션 실행</button></div></div>
+      </div>
+      <div class="stack">
+        <div class="card"><h3>결과 <span class="tag exp">가정 기반</span></h3><div class="kpis" id="pf-kpis"></div></div>
+        <div class="card"><h3>자산 경로 분포 (P10–P90)</h3><div class="chart-box tall"><canvas id="pf-chart"></canvas></div></div>
+        <div class="card"><h3>상관계수 행렬 (편집 가능)</h3><div class="tbl-wrap"><table class="editable heat" id="pf-corr"></table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRESS -->
+  <section class="tab" id="tab-stress">
+    <div class="page-head">
+      <div><h2>🌪️ 스트레스 테스트</h2><p>보유 자산·부채·받은 보증금을 입력하고 가격 하락, 금리 변동, 전세가 하락(역전세) 충격을 동시에 걸어 순자산·LTV·필요 현금을 확인합니다. 프리셋은 가상의 가정 시나리오이며 과거 실제 수치가 아닙니다.</p></div>
+      <div class="spacer"></div><button class="btn ghost sm" data-save="stress">💾 시나리오 저장</button>
+    </div>
+    <div class="grid g-side">
+      <div class="stack">
+        <div class="card"><h3>충격 시나리오</h3><div class="btn-row" style="margin-bottom:10px" id="st-presets"></div><div class="form" id="stress-form"></div></div>
+      </div>
+      <div class="stack">
+        <div class="card"><h3>보유 자산 <button class="btn ghost sm" id="st-add" style="margin-left:auto">+ 행 추가</button></h3><div class="tbl-wrap"><table class="editable" id="st-table"></table></div></div>
+        <div class="card"><h3>충격 후 결과</h3><div class="kpis" id="st-kpis"></div><div id="st-warn"></div></div>
+        <div class="card"><h3>자산군별 전/후</h3><div class="chart-box"><canvas id="st-chart"></canvas></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="tab" id="tab-journal">
+    <div class="page-head">
+      <div><h2>📓 투자 저널</h2><p>각 화면에서 저장한 시나리오와 메모를 이 브라우저에 보관합니다(서버 전송 없음). JSON으로 내보내 백업하거나 다른 기기에서 가져올 수 있습니다.</p></div>
+      <div class="spacer"></div>
+      <div class="btn-row">
+        <button class="btn ghost sm" id="jr-export">내보내기</button>
+        <label class="btn ghost sm" style="cursor:pointer">가져오기<input type="file" id="jr-import" accept=".json" hidden></label>
+      </div>
+    </div>
+    <div class="grid g-side">
+      <div class="card"><h3>새 메모</h3>
+        <div class="form"><div class="field full"><label>제목</label><div class="inwrap"><input id="jr-title" placeholder="예: 3월 경매 물건 검토"></div></div>
+        <div class="field full"><label>내용</label><textarea id="jr-body" rows="7" style="width:100%"></textarea></div></div>
+        <div class="btn-row mt"><button class="btn" id="jr-add">메모 추가</button></div>
+      </div>
+      <div class="card"><h3>저장 목록 <span class="muted" id="jr-count" style="font-weight:400;font-size:12px"></span></h3><div class="stack" id="jr-list"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  AI 통합 투자분석 Lab ver2.0 · 모든 계산은 브라우저에서만 실행되며 입력값은 서버로 전송되지 않습니다 · 투자 권유가 아닌 분석 보조 도구입니다<br>
+  <a href="https://rt.molit.go.kr" target="_blank" rel="noopener">국토부 실거래가</a>·
+  <a href="https://www.courtauction.go.kr" target="_blank" rel="noopener">법원경매정보</a>·
+  <a href="https://www.onbid.co.kr" target="_blank" rel="noopener">온비드</a>·
+  <a href="https://ecos.bok.or.kr" target="_blank" rel="noopener">한국은행 ECOS</a>·
+  <a href="https://kosis.kr" target="_blank" rel="noopener">KOSIS</a>·
+  <a href="https://dart.fss.or.kr" target="_blank" rel="noopener">DART</a>·
+  <a href="https://www.data.go.kr" target="_blank" rel="noopener">공공데이터포털</a>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/home.js"></script>
+<script src="assets/js/apt.js"></script>
+<script src="assets/js/region.js"></script>
+<script src="assets/js/trades.js"></script>
+<script src="assets/js/auction.js"></script>
+<script src="assets/js/bond.js"></script>
+<script src="assets/js/stock.js"></script>
+<script src="assets/js/portfolio.js"></script>
+<script src="assets/js/stress.js"></script>
+<script src="assets/js/journal.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
