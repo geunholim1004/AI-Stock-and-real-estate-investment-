@@ -36,6 +36,23 @@ assets/js/main.js        라우터·부팅
 Settings → Pages → Source: `Deploy from a branch`, Branch: `main` / `(root)` → Save.
 몇 분 뒤 `https://geunholim1004.github.io/AI-Stock-and-real-estate-investment-/` 에서 열립니다.
 
+## 공공데이터 자동 수집 (GitHub Actions)
+매일 08:30(KST)에 `.github/workflows/collect-public-data.yml`이 `scripts/collect_public_data.py`를 실행해 `data/`에 커밋합니다.
+
+| 수집 대상 | 저장 위치 |
+|---|---|
+| 아파트·연립다세대 매매/전월세 실거래가 (중랑·송파·강동·서초, 최근 2개월) | `data/trades/<종류>/<법정동코드>_<연월>.json` |
+| 온비드 부동산 물건목록 중 관심 지역 | `data/onbid/latest.json` |
+| 날짜별 요약 | `data/daily/<날짜>.md`, `data/summary.json` |
+
+설정
+1. 공공데이터포털 인증키(일반 인증키, Encoding)를 저장소 **Settings → Secrets and variables → Actions → New repository secret**에 이름 `DATA_GO_KR_KEY`로 등록합니다. 키를 코드나 채팅에 붙이지 마세요.
+2. 온비드 요청주소는 공공데이터포털 마이페이지의 활용신청 상세에서 확인해 `config/collect.json`의 `onbid.url`에 넣습니다(키 부분 제외). 비어 있으면 온비드는 건너뜁니다.
+3. **Actions → 공공데이터 매일 수집 → Run workflow**로 바로 시험 실행할 수 있습니다.
+
+지역·기간·대상은 `config/collect.json`에서 바꿉니다. 건축물대장은 물건별 조회용이라 매일 수집에는 넣지 않았습니다.
+테스트: `python3 -m unittest scripts/test_collect_public_data.py`
+
 ## 다음 단계 아이디어
 - 공공데이터포털 실거래 API · 한국은행 ECOS 금리를 GitHub Actions로 주기 수집해 `data/`에 커밋
 - ver1.0의 지역 경계 지도 레이어를 상대매력도 탭에 연결
