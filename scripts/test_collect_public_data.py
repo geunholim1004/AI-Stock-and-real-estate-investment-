@@ -50,5 +50,51 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(len(c.filter_onbid(items, ["중랑구"])), 1)
 
 
+class SelfHealTest(unittest.TestCase):
+    def test_key_variants_cover_encoded_and_decoded(self):
+        v = c.key_variants("abc%2Bdef%3D%3D")
+        self.assertIn("abc+def==", v)
+        self.assertEqual(v[0], "abc%2Bdef%3D%3D")
+
+    def test_classify_403_as_auth(self):
+        import urllib.error
+        e = urllib.error.HTTPError("u", 403, "Forbidden", {}, None)
+        self.assertEqual(c.classify_error(e), "auth")
+
+    def test_health_streak_counts_days_not_runs(self):
+        import json, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            c.DATA_DIR = Path(d)
+            c.HEALTH.clear(); c.HEALTH["rh_trade"] = {"ok": 0, "fail": 8, "errors": {"auth": 8}}
+            c.write_health(dt.date(2026, 12, 11))
+            c.write_health(dt.date(2026, 12, 11))  # 같은 날 재실행
+            h = c.write_health(dt.date(2026, 12, 12))
+            self.assertEqual(h["sources"]["rh_trade"]["consecutive_fail_days"], 2)
+            c.HEALTH["rh_trade"] = {"ok": 8, "fail": 0, "errors": {}}
+            h = c.write_health(dt.date(2026, 12, 13))
+            self.assertEqual(h["sources"]["rh_trade"]["consecutive_fail_days"], 0)
+
+
+class HealthCheckTest(unittest.TestCase):
+    def setUp(self):
+        import health_check
+        self.hc = health_check
+
+    def test_first_failure_retries(self):
+        h = {"sources": {"a": {"status": "ok"}, "b": {"status": "fail", "errors": {"auth": 8}, "consecutive_fail_days": 1}}}
+        self.assertEqual(self.hc.judge(h)[0], "retry")
+
+    def test_two_days_escalates(self):
+        h = {"sources": {"a": {"status": "ok"}, "b": {"status": "fail", "errors": {"auth": 8}, "consecutive_fail_days": 2}}}
+        self.assertEqual(self.hc.judge(h)[0], "escalate")
+
+    def test_all_failed_escalates(self):
+        h = {"sources": {"a": {"status": "fail", "errors": {"network": 1}, "consecutive_fail_days": 1}}}
+        self.assertEqual(self.hc.judge(h)[0], "escalate")
+
+    def test_ok(self):
+        self.assertEqual(self.hc.judge({"sources": {"a": {"status": "ok"}}})[0], "ok")
+
+
 if __name__ == "__main__":
     unittest.main()
