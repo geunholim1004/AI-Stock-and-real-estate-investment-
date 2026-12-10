@@ -59,19 +59,20 @@ class PriceTest(unittest.TestCase):
         total = bid * (1 + c.acquisition_tax_rate + 0.6 * c.loan_rate * c.holding_months / 12) + c.legal_fee + c.eviction + c.repair
         self.assertAlmostEqual(20000 / total, 1.15, places=2)
 
-    def test_evaluate_needs_more_equity(self):
-        # 대출 60%면 1억대 낙찰도 자기자본 3천만으로 부족하다
+    def test_evaluate_candidate(self):
         r = m.evaluate(CLEAN, STATS, market_price=20000)
         self.assertEqual(r["predicted_price"], 11535)
-        self.assertEqual(r["verdict"], "자기자본 부족")
-
-    def test_evaluate_candidate_with_bigger_equity(self):
-        p = dict(m.PRINCIPLES, max_equity=6000)
-        r = m.evaluate(CLEAN, STATS, market_price=20000, p=p)
         self.assertEqual(r["verdict"], "검토 후보")
 
+    def test_evaluate_needs_more_equity_at_3000(self):
+        # 대출 60%면 1억대 낙찰도 자기자본 3천만으로 부족하다
+        p = dict(m.PRINCIPLES, max_equity=3000)
+        r = m.evaluate(CLEAN, STATS, market_price=20000, p=p)
+        self.assertEqual(r["verdict"], "자기자본 부족")
+
     def test_affordable_price(self):
-        self.assertEqual(m.affordable_price(), 4988)
+        self.assertEqual(m.affordable_price(p=dict(m.PRINCIPLES, max_equity=3000)), 4988)
+        self.assertEqual(m.affordable_price(), 17153)
 
     def test_evaluate_price_too_high(self):
         r = m.evaluate(CLEAN, STATS, market_price=12000)
