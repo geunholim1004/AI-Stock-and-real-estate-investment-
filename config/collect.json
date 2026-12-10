@@ -1,0 +1,44 @@
+{
+  "_comment": "공공데이터 수집 설정. 인증키는 여기에 넣지 말고 GitHub 저장소 Secrets의 DATA_GO_KR_KEY에 넣는다.",
+  "regions": {
+    "11260": "서울 중랑구",
+    "11710": "서울 송파구",
+    "11740": "서울 강동구",
+    "11650": "서울 서초구"
+  },
+  "months_back": 2,
+  "max_appraisal_10k": 30000,
+  "trade_sources": {
+    "apt_trade": {
+      "name": "아파트 매매 실거래가",
+      "url": "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade",
+      "price_field": "dealAmount"
+    },
+    "rh_trade": {
+      "name": "연립다세대 매매 실거래가",
+      "url": "https://apis.data.go.kr/1613000/RTMSDataSvcRHTrade/getRTMSDataSvcRHTrade",
+      "price_field": "dealAmount"
+    },
+    "apt_rent": {
+      "name": "아파트 전월세 실거래가",
+      "url": "https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent",
+      "price_field": "deposit"
+    },
+    "rh_rent": {
+      "name": "연립다세대 전월세 실거래가",
+      "url": "https://apis.data.go.kr/1613000/RTMSDataSvcRHRent/getRTMSDataSvcRHRent",
+      "price_field": "deposit"
+    }
+  },
+  "onbid": {
+    "_comment": "온비드 부동산 물건목록. url은 공공데이터포털 마이페이지 > 활용신청 상세 > 요청주소에서 확인해 채운다(인증키 부분은 빼고). 비어 있으면 건너뛴다.",
+    "name": "온비드 부동산 물건목록",
+    "url": "",
+    "params": {
+      "resultType": "json",
+      "numOfRows": "100",
+      "pvctTrgtYn": "N"
+    },
+    "address_keywords": ["중랑구", "송파구", "강동구", "서초구"]
+  }
+}
