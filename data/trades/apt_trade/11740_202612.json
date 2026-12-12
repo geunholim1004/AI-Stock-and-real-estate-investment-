@@ -1,6 +1,28 @@
 [
  {
   "aptDong": "",
+  "aptNm": "고덕그라시움",
+  "buildYear": "2019",
+  "buyerGbn": "개인",
+  "cdealDay": "",
+  "cdealType": "",
+  "dealAmount": "208,500",
+  "dealDay": "9",
+  "dealMonth": "12",
+  "dealYear": "2026",
+  "dealingGbn": "중개거래",
+  "estateAgentSggNm": "서울 강동구",
+  "excluUseAr": "59.785",
+  "floor": "6",
+  "jibun": "693",
+  "landLeaseholdGbn": "N",
+  "rgstDate": "",
+  "sggCd": "11740",
+  "slerGbn": "개인",
+  "umdNm": "고덕동"
+ },
+ {
+  "aptDong": "",
   "aptNm": "경지Arium",
   "buildYear": "2019",
   "buyerGbn": "개인",
