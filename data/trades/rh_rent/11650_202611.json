@@ -2420,6 +2420,26 @@
   "useRRRight": ""
  },
  {
+  "buildYear": "2024",
+  "contractTerm": "26.10~28.12",
+  "contractType": "갱신",
+  "dealDay": "27",
+  "dealMonth": "11",
+  "dealYear": "2026",
+  "deposit": "6,800",
+  "excluUseAr": "27.75",
+  "floor": "5",
+  "houseType": "다세대",
+  "jibun": "1630-6",
+  "mhouseNm": "서초레이나1",
+  "monthlyRent": "41",
+  "preDeposit": "100",
+  "preMonthlyRent": "75",
+  "sggCd": "11650",
+  "umdNm": "서초동",
+  "useRRRight": ""
+ },
+ {
   "buildYear": "1992",
   "contractTerm": "26.12~28.12",
   "contractType": "신규",

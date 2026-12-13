@@ -2600,6 +2600,26 @@
   "useRRRight": ""
  },
  {
+  "buildYear": "2011",
+  "contractTerm": "26.10~28.10",
+  "contractType": "갱신",
+  "dealDay": "1",
+  "dealMonth": "12",
+  "dealYear": "2026",
+  "deposit": "30,450",
+  "excluUseAr": "53.84",
+  "floor": "5",
+  "houseType": "다세대",
+  "jibun": "450-11",
+  "mhouseNm": "거성스타힐(450-11)",
+  "monthlyRent": "0",
+  "preDeposit": "29,000",
+  "preMonthlyRent": "",
+  "sggCd": "11740",
+  "umdNm": "암사동",
+  "useRRRight": "사용"
+ },
+ {
   "buildYear": "2018",
   "contractTerm": "27.01~28.12",
   "contractType": "갱신",
