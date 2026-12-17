@@ -1,0 +1,45 @@
+name: 경공매 아침 카톡 보고
+
+# Claude 없이 매일 09:00 KST에 카톡 "나에게 보내기"로 보고한다.
+# 수집기(08:30 KST)가 커밋한 최신 data/ 를 읽는다. GitHub 예약 실행은 10~20분 늦을 수 있다.
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-public-data   # 수집기와 동시에 push 하지 않도록 같은 그룹
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 테스트
+        run: python -m unittest scripts/test_kakao_report.py
+      - name: 보고 만들기·카톡 발송
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+        run: python scripts/kakao_report.py
+      - name: 보고 파일 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/daily/
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "report: 경공매 아침 보고 $(TZ=Asia/Seoul date +%F)"
+            git pull --rebase && git push
+          fi
