@@ -104,7 +104,7 @@
   "floor": "8",
   "jibun": "349-1",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "개인",
   "umdNm": "길동"
@@ -169,6 +169,28 @@
   "excluUseAr": "84.97",
   "floor": "7",
   "jibun": "571",
+  "landLeaseholdGbn": "N",
+  "rgstDate": "",
+  "sggCd": "11740",
+  "slerGbn": "개인",
+  "umdNm": "천호동"
+ },
+ {
+  "aptDong": "",
+  "aptNm": "성원아파트",
+  "buildYear": "1998",
+  "buyerGbn": "개인",
+  "cdealDay": "",
+  "cdealType": "",
+  "dealAmount": "78,000",
+  "dealDay": "28",
+  "dealMonth": "11",
+  "dealYear": "2026",
+  "dealingGbn": "중개거래",
+  "estateAgentSggNm": "서울 강동구",
+  "excluUseAr": "60",
+  "floor": "2",
+  "jibun": "564",
   "landLeaseholdGbn": "N",
   "rgstDate": "",
   "sggCd": "11740",
@@ -368,7 +390,7 @@
   "floor": "13",
   "jibun": "387-4",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.15",
   "sggCd": "11740",
   "slerGbn": "개인",
   "umdNm": "길동"
@@ -434,7 +456,7 @@
   "floor": "5",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -456,7 +478,7 @@
   "floor": "5",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -478,7 +500,7 @@
   "floor": "5",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -500,7 +522,7 @@
   "floor": "6",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -522,7 +544,7 @@
   "floor": "6",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -544,7 +566,7 @@
   "floor": "6",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -566,7 +588,7 @@
   "floor": "7",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -588,7 +610,7 @@
   "floor": "7",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -610,7 +632,7 @@
   "floor": "7",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -632,7 +654,7 @@
   "floor": "8",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -654,7 +676,7 @@
   "floor": "8",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -676,7 +698,7 @@
   "floor": "8",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -698,7 +720,7 @@
   "floor": "9",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -720,7 +742,7 @@
   "floor": "9",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -742,7 +764,7 @@
   "floor": "9",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -764,7 +786,7 @@
   "floor": "10",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -786,7 +808,7 @@
   "floor": "10",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -808,7 +830,7 @@
   "floor": "10",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -830,7 +852,7 @@
   "floor": "11",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -852,7 +874,7 @@
   "floor": "11",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -874,7 +896,7 @@
   "floor": "11",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -896,7 +918,7 @@
   "floor": "12",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -918,7 +940,7 @@
   "floor": "12",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -940,7 +962,7 @@
   "floor": "12",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -962,7 +984,7 @@
   "floor": "13",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -984,7 +1006,7 @@
   "floor": "13",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1006,7 +1028,7 @@
   "floor": "13",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1028,7 +1050,7 @@
   "floor": "14",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1050,7 +1072,7 @@
   "floor": "14",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1072,7 +1094,7 @@
   "floor": "14",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1094,7 +1116,7 @@
   "floor": "15",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1116,7 +1138,7 @@
   "floor": "15",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1138,7 +1160,7 @@
   "floor": "15",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1160,7 +1182,7 @@
   "floor": "16",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1182,7 +1204,7 @@
   "floor": "16",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1204,7 +1226,7 @@
   "floor": "16",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1226,7 +1248,7 @@
   "floor": "16",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1248,7 +1270,7 @@
   "floor": "17",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1270,7 +1292,7 @@
   "floor": "17",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1292,7 +1314,7 @@
   "floor": "17",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1314,7 +1336,7 @@
   "floor": "17",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1336,7 +1358,7 @@
   "floor": "18",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1358,7 +1380,7 @@
   "floor": "18",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1380,7 +1402,7 @@
   "floor": "18",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1402,7 +1424,7 @@
   "floor": "18",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1424,7 +1446,7 @@
   "floor": "19",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1446,7 +1468,7 @@
   "floor": "19",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1468,7 +1490,7 @@
   "floor": "19",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1490,7 +1512,7 @@
   "floor": "19",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1512,7 +1534,7 @@
   "floor": "20",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1534,7 +1556,7 @@
   "floor": "20",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1556,7 +1578,7 @@
   "floor": "20",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -1578,7 +1600,7 @@
   "floor": "20",
   "jibun": "413-16",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.09",
   "sggCd": "11740",
   "slerGbn": "법인",
   "umdNm": "길동"
@@ -2898,7 +2920,7 @@
   "floor": "5",
   "jibun": "467-11",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.11",
   "sggCd": "11740",
   "slerGbn": "개인",
   "umdNm": "천호동"
@@ -3386,6 +3408,50 @@
   "sggCd": "11740",
   "slerGbn": "개인",
   "umdNm": "천호동"
+ },
+ {
+  "aptDong": "",
+  "aptNm": "고덕센트럴푸르지오",
+  "buildYear": "2020",
+  "buyerGbn": "개인",
+  "cdealDay": "",
+  "cdealType": "",
+  "dealAmount": "165,000",
+  "dealDay": "15",
+  "dealMonth": "11",
+  "dealYear": "2026",
+  "dealingGbn": "중개거래",
+  "estateAgentSggNm": "서울 강동구",
+  "excluUseAr": "59.06",
+  "floor": "27",
+  "jibun": "210-1",
+  "landLeaseholdGbn": "N",
+  "rgstDate": "",
+  "sggCd": "11740",
+  "slerGbn": "개인",
+  "umdNm": "고덕동"
+ },
+ {
+  "aptDong": "",
+  "aptNm": "롯데캐슬퍼스트",
+  "buildYear": "2008",
+  "buyerGbn": "개인",
+  "cdealDay": "",
+  "cdealType": "",
+  "dealAmount": "233,000",
+  "dealDay": "14",
+  "dealMonth": "11",
+  "dealYear": "2026",
+  "dealingGbn": "중개거래",
+  "estateAgentSggNm": "서울 강동구",
+  "excluUseAr": "133.97",
+  "floor": "26",
+  "jibun": "414-2",
+  "landLeaseholdGbn": "N",
+  "rgstDate": "",
+  "sggCd": "11740",
+  "slerGbn": "개인",
+  "umdNm": "암사동"
  },
  {
   "aptDong": "",
@@ -3938,7 +4004,7 @@
   "umdNm": "길동"
  },
  {
-  "aptDong": "",
+  "aptDong": "8",
   "aptNm": "신동아",
   "buildYear": "1986",
   "buyerGbn": "개인",
@@ -3954,7 +4020,7 @@
   "floor": "6",
   "jibun": "44",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.08",
   "sggCd": "11740",
   "slerGbn": "개인",
   "umdNm": "명일동"
@@ -5164,7 +5230,7 @@
   "floor": "10",
   "jibun": "467-11",
   "landLeaseholdGbn": "N",
-  "rgstDate": "",
+  "rgstDate": "26.12.14",
   "sggCd": "11740",
   "slerGbn": "개인",
   "umdNm": "천호동"
